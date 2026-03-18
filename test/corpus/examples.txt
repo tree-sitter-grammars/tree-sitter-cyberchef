@@ -1,0 +1,264 @@
+================================================================================
+Decode a Base64-encoded string
+================================================================================
+
+From_Base64('A-Za-z0-9+/=',true,false)
+
+--------------------------------------------------------------------------------
+
+(recipe
+  (operation
+    (name)
+    (arguments
+      (string)
+      (boolean)
+      (boolean))))
+
+================================================================================
+Convert a date and time to a different time zone
+================================================================================
+
+Translate_DateTime_Format('Standard date and time','DD/MM/YYYY HH:mm:ss','UTC','dddd Do MMMM YYYY HH:mm:ss Z z','Australia/Queensland')
+
+--------------------------------------------------------------------------------
+
+(recipe
+  (operation
+    (name)
+    (arguments
+      (string)
+      (string)
+      (string)
+      (string)
+      (string))))
+
+================================================================================
+Parse a Teredo IPv6 address
+================================================================================
+
+Parse_IPv6_address()
+
+--------------------------------------------------------------------------------
+
+(recipe
+  (operation
+    (name)))
+
+================================================================================
+Convert data from a hexdump, then decompress
+================================================================================
+
+From_Hexdump()
+Gunzip()
+
+--------------------------------------------------------------------------------
+
+(recipe
+  (operation
+    (name))
+  (operation
+    (name)))
+
+================================================================================
+Decrypt and disassemble shellcode
+================================================================================
+
+RC4({'option':'UTF8','string':'secret'},'Hex','Hex')
+Disassemble_x86('64','Full x86 architecture',16,0,true,true)
+
+--------------------------------------------------------------------------------
+
+(recipe
+  (operation
+    (name)
+    (arguments
+      (object
+        (string)
+        (string)
+        (string)
+        (string))
+      (string)
+      (string)))
+  (operation
+    (name)
+    (arguments
+      (string)
+      (string)
+      (number)
+      (number)
+      (boolean)
+      (boolean))))
+
+================================================================================
+Display multiple timestamps as full dates
+================================================================================
+
+Fork('\\n','\\n',false)
+From_UNIX_Timestamp('Seconds (s)')
+
+--------------------------------------------------------------------------------
+
+(recipe
+  (operation
+    (name)
+    (arguments
+      (string)
+      (string)
+      (boolean)))
+  (operation
+    (name)
+    (arguments
+      (string))))
+
+================================================================================
+Carry out different operations on data of different types
+================================================================================
+
+Fork('\\n','\\n',false)
+Conditional_Jump('1',false,'base64',10)
+To_Hex('Space',0)
+Return()
+Label('base64')
+To_Base64('A-Za-z0-9+/=')
+
+--------------------------------------------------------------------------------
+
+(recipe
+  (operation
+    (name)
+    (arguments
+      (string)
+      (string)
+      (boolean)))
+  (operation
+    (name)
+    (arguments
+      (string)
+      (boolean)
+      (string)
+      (number)))
+  (operation
+    (name)
+    (arguments
+      (string)
+      (number)))
+  (operation
+    (name))
+  (operation
+    (name)
+    (arguments
+      (string)))
+  (operation
+    (name)
+    (arguments
+      (string))))
+
+================================================================================
+Use parts of the input as arguments to operations
+================================================================================
+
+Register('key=([\\da-f]*)',true,false,false)
+Find_/_Replace({'option':'Regex','string':'.*data=(.*)'},'$1',true,false,true,false)
+RC4({'option':'Hex','string':'$R0'},'Hex','Latin1')
+
+--------------------------------------------------------------------------------
+
+(recipe
+  (operation
+    (name)
+    (arguments
+      (string)
+      (boolean)
+      (boolean)
+      (boolean)))
+  (operation
+    (name)
+    (arguments
+      (object
+        (string)
+        (string)
+        (string)
+        (string))
+      (string)
+      (boolean)
+      (boolean)
+      (boolean)
+      (boolean)))
+  (operation
+    (name)
+    (arguments
+      (object
+        (string)
+        (string)
+        (string)
+        (string))
+      (string)
+      (string))))
+
+================================================================================
+Perform AES decryption, extracting the IV from the beginning of the cipher stream
+================================================================================
+
+Register('(.{32})',true,false,false)
+Drop_bytes(0,32,false)
+AES_Decrypt({'option':'Hex','string':'1748e7179bd56570d51fa4ba287cc3e5'},{'option':'Hex','string':'$R0'},'CTR','Hex','Raw',{'option':'Hex','string':''},{'option':'Hex','string':''})
+
+--------------------------------------------------------------------------------
+
+(recipe
+  (operation
+    (name)
+    (arguments
+      (string)
+      (boolean)
+      (boolean)
+      (boolean)))
+  (operation
+    (name)
+    (arguments
+      (number)
+      (number)
+      (boolean)))
+  (operation
+    (name)
+    (arguments
+      (object
+        (string)
+        (string)
+        (string)
+        (string))
+      (object
+        (string)
+        (string)
+        (string)
+        (string))
+      (string)
+      (string)
+      (string)
+      (object
+        (string)
+        (string)
+        (string)
+        (string))
+      (object
+        (string)
+        (string)
+        (string)
+        (string)))))
+
+================================================================================
+Automagically detect several layers of nested encoding
+================================================================================
+
+Magic(3,false,false,'')
+
+--------------------------------------------------------------------------------
+
+(recipe
+  (operation
+    (name)
+    (arguments
+      (number)
+      (boolean)
+      (boolean)
+      (string))))
