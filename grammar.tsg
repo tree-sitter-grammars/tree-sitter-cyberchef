@@ -1,0 +1,53 @@
+// CyberChef recipe grammar for tree-sitter (native DSL).
+// Translated from grammar.js.
+
+grammar {
+    language: "cyberchef",
+}
+
+rule recipe { repeat(choice(operation, regexp(r"\r?\n"))) }
+
+rule operation {
+    seq(
+        name,
+        "(",
+        optional(arguments),
+        choice(
+            optional(_disabled),
+            optional(_breakpoint),
+            seq(_disabled, _breakpoint),
+        ),
+        ")",
+        regexp(r"\r?\n"),
+    )
+}
+
+rule name { regexp(r"[A-Za-z0-9_/]+") }
+
+rule string {
+    token(seq("'", regexp(r"([^']|\\')*"), "'"))
+}
+
+rule number {
+    token(seq(optional("-"), regexp(r"\d+"), optional(regexp(r"\.\d+"))))
+}
+
+rule boolean { token(choice("true", "false")) }
+
+rule object {
+    seq("{", seq(_pair, repeat(seq(",", _pair))), "}")
+}
+
+rule arguments {
+    seq(_argument, repeat(seq(",", _argument)))
+}
+
+rule _argument { choice(string, number, boolean, object) }
+
+rule _pair {
+    seq(field(key, string), ":", field(value, _argument))
+}
+
+rule _disabled { field(disabled, "/disabled") }
+
+rule _breakpoint { field(breakpoint, "/breakpoint") }
